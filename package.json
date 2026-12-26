@@ -1,0 +1,17 @@
+{
+  "name": "animasi-kode",
+  "version": "0.1.0",
+  "description": "Membuat video animasi pendek dari kode: naskah masuk, MP4 keluar.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "siapkan": "playwright install chromium",
+    "cek": "node mesin/render.mjs --cek-saja",
+    "gambar": "node mesin/render.mjs --gambar",
+    "render": "node mesin/render.mjs",
+    "suara": "node mesin/suara.mjs"
+  },
+  "dependencies": { "ffmpeg-static": "^5.2.0", "playwright": "^1.50.0" }
+}

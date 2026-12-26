@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Contoh produk: muat atau tidak?</title>
+<link rel="stylesheet" href="../../mesin/gaya.css">
+<script src="../../mesin/mesin.js"></script>
+<script src="waktu.js"></script>
+<body>
+<script>
+const { teks, grup, pop, kata, masuk, lerp, bungkus } = Mesin
+
+// Ganti angka dan kalimatnya dengan data produk Anda. Pakai ukuran resmi dari toko, jangan dikira-kira.
+const KAMAR = { lebar: 300, panjang: 300 }        // cm
+const KASUR = { lebar: 90, panjang: 200 }
+const MEJA = { nama: 'Meja lipat', lebar: 80, dalam: 40 }
+
+const baris = [
+  { adegan: 0, teks: 'Meja delapan puluh senti, muat nggak di kamar kos?' },
+  { adegan: 1, teks: 'Ini kamar tiga kali tiga meter.' },
+  { adegan: 1, teks: 'Kasurnya di sini.' },
+  { adegan: 1, teks: 'Dan mejanya cuma segini.' },
+  { adegan: 2, teks: 'Muat. Tapi ukur dulu jarak ke pintumu, ya.', jeda: 0.6 },
+]
+
+const tinta = '#2d2a26'
+const latar = '<rect width="1080" height="1920" fill="#f6efe2"/>'
+const judul = (isi, t, a) => grup(bungkus(isi, 17).map((l, i) => teks(0, i * 104, l, { ukuran: 96, warna: tinta })).join(''), { x: 540, y: 330, skala: pop(t, a) })
+
+const S = 2.6                                      // 1 cm = 2,6 satuan gambar
+const X = 540 - (KAMAR.lebar * S) / 2
+const Y = 600
+const kotak = (x, y, l, p, isi, warnaTeks, label) =>
+  `<rect x="${x}" y="${y}" width="${l * S}" height="${p * S}" rx="10" fill="${isi}"/>` + teks(x + (l * S) / 2, y + (p * S) / 2 + 13, label, { ukuran: 36, warna: warnaTeks, font: 'Teks' })
+
+function denah(t, kamar, kasur, meja) {
+  const k = masuk(t, kamar, 0.6)
+  return `<rect x="${X}" y="${Y}" width="${KAMAR.lebar * S}" height="${KAMAR.panjang * S}" rx="12" fill="#fffdf8" stroke="${tinta}" stroke-width="10" opacity="${k}"/>`
+    + grup(kotak(X + (KAMAR.lebar - KASUR.lebar) * S - 14, Y + (KAMAR.panjang - KASUR.panjang) * S - 14, KASUR.lebar, KASUR.panjang, '#d9cfbb', tinta, 'kasur'), { tampil: masuk(t, kasur) })
+    + grup(kotak(0, 0, MEJA.lebar, MEJA.dalam, '#b4512d', '#fff', `${MEJA.lebar} cm`), { x: X + 14, y: Y + lerp(-60, 14, masuk(t, meja, 0.5)), tampil: masuk(t, meja, 0.25) })
+}
+
+const adegan = [
+  (t, A) => latar + judul('Muat nggak di kamar kos?', t, 0.1)
+    + grup(`<rect x="-260" y="-30" width="520" height="60" rx="16" fill="#b4512d"/><rect x="-220" y="30" width="34" height="300" fill="#8f3f22"/><rect x="186" y="30" width="34" height="300" fill="#8f3f22"/>`, { x: 540, y: 950, skala: pop(t, 0.35) })
+    + grup(teks(0, 0, `${MEJA.lebar} x ${MEJA.dalam} cm`, { ukuran: 84, warna: '#b4512d' }), { x: 540, y: 1420, skala: pop(t, kata(A.baris[0], 'delapan')) }),
+  (t, A) => latar + judul('Kamar 3 x 3 meter', t, A.mulai) + denah(t, A.mulai, kata(A.baris[1], 'kasurnya'), kata(A.baris[2], 'segini')),
+  (t, A) => latar + judul('Muat!', t, A.mulai) + denah(t, -1, -1, -1),
+]
+
+Mesin.mulai({ baris, adegan })
+</script>
