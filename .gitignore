@@ -1,10 +1,10 @@
 node_modules/
-hasil/
-video/
+output/
+coverage/
+videos/*
+!videos/.gitkeep
+examples/*/voice/
 .env
 .env.*
 !.env.example
-*.mp4
-*.mp3
-*.wav
 .DS_Store

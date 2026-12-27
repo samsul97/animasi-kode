@@ -1,30 +1,30 @@
 ---
-name: animasi-kode
-description: Membuat video animasi pendek tegak (Reels, TikTok, Shorts) dari kode, lengkap dengan subtitle dan suara opsional. Pakai saat pengguna minta video animasi, video penjelasan, video edukasi, atau video produk berbasis gambar, bukan rekaman kamera.
+name: animate-with-code
+description: Creates short vertical animated videos (Reels, TikTok, Shorts) from code, with captions and an optional voice-over. Use when the user asks for an animated video, an explainer, a lesson, or a product video made of drawings instead of camera footage.
 ---
 
-# Animasi kode
+# Animate with code
 
-Setiap gambar dihitung dari waktu `t`, lalu direkam menjadi MP4. Folder skill ini disebut `SKILL` di bawah; jalankan semua perintah npm dari sana.
+Every frame is computed from the time and recorded into an MP4. Run all npm commands from this skill's folder.
 
-## Alur
+## Workflow
 
-1. **Tanya seperlunya.** Yang wajib diketahui: topik, penonton, dan satu hal yang harus diingat penonton. Untuk produk: nama dan ukuran atau fakta resminya. Jangan mengarang angka, khasiat, harga, atau ulasan.
-2. **Tulis naskah dan minta persetujuan** sebelum menggambar. 4 sampai 8 kalimat, 15 sampai 40 detik, kalimat pertama langsung ke masalahnya. Tunjukkan sebagai tabel: kalimat, dan apa yang terlihat.
-3. **Siapkan sekali.** Bila `node_modules` belum ada: `npm install`, lalu `npm run siapkan`.
-4. **Salin contoh terdekat.** `contoh/edukasi` untuk tokoh yang bicara, `contoh/produk` untuk ukuran dan langkah. Simpan sebagai `SKILL/video/<nama>/` supaya `../../mesin/` tetap benar.
-5. **Gambar** dengan aturan di [panduan/menggambar.md](panduan/menggambar.md). Buat bentuk dan warna baru sesuai produknya, jangan memakai ulang tokoh contoh.
-6. **Lihat hasilnya.** `npm run gambar -- video/<nama>` lalu buka semua gambarnya. Tambah detik lain di sekitar perpindahan adegan. Perbaiki yang janggal.
-7. **Rekam.** `npm run render -- video/<nama>`. Kalau ditolak, perbaiki gambarnya. Jangan menandai `data-qa-*` hanya supaya lolos.
-8. **Serahkan** lokasi MP4, panjangnya, dan sebutkan bila belum bersuara.
+1. **Ask only what you need.** Topic, audience, and the one thing viewers should remember. For products, also the official name, sizes and facts. Never invent numbers, claims, prices or reviews.
+2. **Write the script and get it approved before drawing.** 4 to 8 sentences, 15 to 40 seconds, in the user's language. Start with the problem. Show a table: sentence, and what is on screen.
+3. **Set up once.** If `node_modules` is missing, run `npm install` and `npm run setup`.
+4. **Start from the closest example.** `npm run new -- <name>` for a talking character, add `--from does-it-fit` for sizes and steps.
+5. **Draw** in `videos/<name>/video.ts`, following [docs/writing-videos.md](docs/writing-videos.md). Design shapes and colors for this subject. Do not reuse the example character.
+6. **Look at it.** Run `npm run stills -- <name>` and open every image. Add times around scene changes with `--at`. Fix what looks off.
+7. **Record.** `npm run render -- <name>`. If it reports problems, fix the drawing. Do not add `data-check` marks just to get past the check.
+8. **Hand over** the file location and length, and say so when there is no voice yet.
 
-## Suara
+## Voice
 
-Hanya bila pengguna memintanya, karena berbayar. Jalankan `npm run suara -- video/<nama>` untuk melihat jumlah hurufnya, sebutkan ke pengguna, dan tambahkan `--buat` setelah disetujui. Sesudah itu periksa gambar lagi karena waktunya berubah. Lihat [panduan/suara.md](panduan/suara.md). Jangan menampilkan atau menyimpan kunci API selain di `.env`.
+Only when the user asks, because it costs money. Run `npm run voice -- <name>`, tell the user how many characters will be billed, and add `--yes` after they agree. Look at the stills again afterwards, since the timing changes. Details: [docs/voice.md](docs/voice.md). Never print an API key or store it outside `.env`.
 
-## Aturan yang menjaga hasil tetap benar
+## Rules that keep videos correct
 
-- Layar hanya bergantung pada `t`. Jangan memakai `Math.random()`, `Date`, `setTimeout`, transisi CSS, atau menyimpan keadaan antar gambar.
-- Kaitkan kemunculan ke ucapan dengan `kata(baris, 'kata')`, bukan angka detik, supaya tetap pas setelah ada suara.
-- Tulisan penting di antara y 200 dan 1500. Bagian bawah dipakai subtitle dan tombol aplikasi.
-- Tokoh, logo, atau gaya milik pihak lain tidak ditiru.
+- A scene depends on its arguments only. No `Math.random()`, `Date`, timers or state kept between frames.
+- Tie visuals to words with `wordStart(line(0), 'word')`, not to seconds.
+- Keep important text between y 200 and y 1500. Captions and app buttons use the rest.
+- Do not imitate characters, logos or styles that belong to someone else.

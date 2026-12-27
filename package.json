@@ -1,17 +1,42 @@
 {
-  "name": "animasi-kode",
-  "version": "0.1.0",
-  "description": "Membuat video animasi pendek dari kode: naskah masuk, MP4 keluar.",
+  "name": "animate-with-code",
+  "version": "1.0.0",
+  "description": "Write a script, draw scenes as code, get an MP4. A small animation engine and a Claude Code skill.",
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=20.12" },
-  "scripts": {
-    "siapkan": "playwright install chromium",
-    "cek": "node mesin/render.mjs --cek-saja",
-    "gambar": "node mesin/render.mjs --gambar",
-    "render": "node mesin/render.mjs",
-    "suara": "node mesin/suara.mjs"
+  "author": "Samsul Hadi (https://samsulhadiss.com)",
+  "repository": "github:samsul97/animate-with-code",
+  "engines": {
+    "node": ">=22.12"
   },
-  "dependencies": { "ffmpeg-static": "^5.2.0", "playwright": "^1.50.0" }
+  "scripts": {
+    "setup": "playwright install chromium",
+    "new": "tsx src/cli/index.ts new",
+    "preview": "tsx src/cli/index.ts preview",
+    "check": "tsx src/cli/index.ts check",
+    "stills": "tsx src/cli/index.ts stills",
+    "render": "tsx src/cli/index.ts render",
+    "voice": "tsx src/cli/index.ts voice",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
 }
