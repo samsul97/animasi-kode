@@ -1,68 +1,100 @@
-# animasi-kode
+# animate-with-code
 
-Naskah masuk, video MP4 tegak keluar. Semua gambar dibuat dari kode, jadi tidak perlu aplikasi edit video dan tidak ada biaya per video. Bahasa naskahnya Indonesia.
+[![CI](https://github.com/samsul97/animate-with-code/actions/workflows/ci.yml/badge.svg)](https://github.com/samsul97/animate-with-code/actions/workflows/ci.yml)
 
-Cocok untuk video penjelasan pendek: materi belajar, cara pakai produk, perbandingan ukuran, atau tips.
+Write a script, draw the scenes as code, get a vertical MP4. No video editor, and no cost per video.
 
-## Cara paling mudah: lewat Claude Code
+![Two example videos: counting oranges, and checking whether a desk fits in a room](docs/media/examples.gif)
 
-Buka folder ini di Claude Code, lalu tulis permintaan biasa, misalnya:
+It suits short explainers: lessons, how-to videos, size comparisons, tips.
+[Baca dalam bahasa Indonesia](README.id.md).
 
-> Buatkan video 20 detik tentang cara menyimpan bawang supaya awet. Gayanya hangat, tokohnya bawang.
+## Use it with Claude Code
 
-Claude membaca [SKILL.md](SKILL.md), menulis naskah untuk Anda setujui, menggambar, memeriksa, lalu merekam.
+Open this folder in [Claude Code](https://claude.com/claude-code) and ask in plain words:
 
-Supaya bisa dipanggil dari folder mana pun, simpan repo ini di `~/.claude/skills/animasi-kode`.
+> Make a 20 second video about keeping onions fresh. Warm colors, with an onion as the character.
 
-## Cara manual
+Claude reads [SKILL.md](SKILL.md), writes a script for you to approve, draws it, checks it and records it. To use it from any folder, clone the repository into `~/.claude/skills/animate-with-code`.
 
-Butuh [Node.js](https://nodejs.org) 20.12 atau lebih baru.
+## Use it by hand
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
 npm install
-npm run siapkan                      # mengunduh browser untuk merekam, cukup sekali
-npm run render -- contoh/edukasi     # hasilnya di hasil/edukasi.mp4
+npm run setup               # downloads the recording browser, once
+npm run render -- counting  # writes output/counting.mp4
 ```
 
-Untuk membuat video sendiri, salin salah satu contoh dan ubah isinya:
+Start your own video from an example:
 
 ```bash
-cp -r contoh/produk video-saya
+npm run new -- my-video
+npm run preview -- my-video  # reloads every time you save
+npm run render -- my-video
 ```
 
-Buka `video-saya/index.html` di browser. Videonya langsung berputar dan waktunya bisa digeser. Kalau sudah pas, rekam dengan `npm run render -- video-saya`. Salin foldernya di dalam repo ini; kalau letaknya lebih dalam atau lebih luar, sesuaikan `../../mesin/` di bagian atas file.
+A video is one TypeScript file:
 
-## Dua contoh
+```ts
+export default defineVideo({
+  title: 'Onions',
+  script: [{ scene: 'intro', text: 'Do your onions keep sprouting?' }],
+  scenes: {
+    intro: ({ time, line }) =>
+      '<rect width="1080" height="1920" fill="#fff3d6"/>' +
+      group(text('Sprouting?', { x: 0, y: 0, size: 140 }), {
+        x: 540,
+        y: 700,
+        scale: pop(time, wordStart(line(0), 'sprouting')),
+      }),
+  },
+})
+```
 
-| Folder | Isi | Mulai dari sini kalau |
-|---|---|---|
-| `contoh/edukasi` | Tokoh menghitung jeruk, angka muncul tepat saat disebut | ada tokoh yang berbicara |
-| `contoh/produk` | Denah kamar dengan ukuran meja | ada ukuran, langkah, atau perbandingan |
+Visuals are tied to words, not to seconds. Change the sentence or the voice and everything stays in sync. See [Writing videos](docs/writing-videos.md).
 
-## Perintah
+## Commands
 
-| Perintah | Hasil |
-|---|---|
-| `npm run gambar -- <folder> 1,4,8` | gambar diam pada detik 1, 4, dan 8 |
-| `npm run cek -- <folder>` | pemeriksaan tanpa merekam |
-| `npm run render -- <folder>` | pemeriksaan, lalu MP4 1080 x 1920, 30 fps |
-| `npm run suara -- <folder>` | hitungan huruf untuk suara otomatis, belum membuat apa-apa |
-| `npm run suara -- <folder> --buat` | membuat suara lewat akun ElevenLabs Anda |
+| Command                                      | What it does                                                       |
+| -------------------------------------------- | ------------------------------------------------------------------ |
+| `npm run new -- <name> [--from does-it-fit]` | Copies an example into `videos/<name>`                             |
+| `npm run preview -- <video>`                 | Plays it in the browser with a time slider                         |
+| `npm run stills -- <video> --at 1,4,8`       | Saves single frames as images                                      |
+| `npm run check -- <video>`                   | Finds text that is cut off, covered, too brief or hard to read     |
+| `npm run render -- <video>`                  | Runs the check, then records 1080 x 1920 at 30 fps                 |
+| `npm run voice -- <video> [--yes]`           | Shows what a voice-over costs, and creates it when you add `--yes` |
 
-Render menolak merekam kalau ada tulisan yang keluar layar, bertumpuk, tertutup, terlalu sebentar, atau sulit dibaca.
+`render` refuses to record while `check` finds a problem.
 
-## Suara
+## Voice
 
-Tanpa suara pun videonya jadi, dengan subtitle dan waktu yang diperkirakan dari jumlah suku kata. Untuk suara otomatis, ikuti [panduan/suara.md](panduan/suara.md). Bagian ini berbayar ke ElevenLabs.
+Videos work without a voice: captions appear and timing is estimated from syllables. For a voice-over, connect your own ElevenLabs account. See [Adding a voice](docs/voice.md).
 
-## Yang tidak dibuat alat ini
+## Limits
 
-- Tidak mengunggah atau menjadwalkan video.
-- Tidak menyertakan musik dan efek suara.
-- Tidak cocok untuk rekaman orang sungguhan atau gambar bergaya film.
+- It does not upload or schedule anything.
+- It does not include music or sound effects.
+- It is not meant for live footage or film-like images.
 
-## Lisensi
+## Project layout
 
-Kode: [MIT](LICENSE). Font Baloo 2 dan Plus Jakarta Sans memakai SIL Open Font License, teksnya ada di `mesin/font`.
+```
+src/engine    timing, captions, lip sync and drawing helpers; no browser or Node code
+src/player    the page that shows a video
+src/checks    finds unreadable text in every frame
+src/render    records the page with Playwright and ffmpeg
+src/voice     ElevenLabs voice-over and its timing
+src/cli       the commands above
+examples      two finished videos to learn from
+videos        your own videos, not tracked by git
+```
 
-Dibuat oleh [Samsul Hadi](https://samsulhadiss.com).
+[Architecture](docs/architecture.md) explains why it is built this way. [Contributing](CONTRIBUTING.md) covers the development setup.
+
+## License
+
+Code: [MIT](LICENSE). The bundled fonts, Baloo 2 and Plus Jakarta Sans, use the SIL Open Font License; the texts are next to the files in `src/player/fonts`.
+
+Made by [Samsul Hadi](https://samsulhadiss.com).
